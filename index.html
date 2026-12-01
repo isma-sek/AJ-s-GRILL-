@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AJ's Grill | All-day breakfast in Waterdown, ON</title>
+  <meta name="description" content="Family-run diner at 94 Dundas St E, Waterdown. Breakfast all day, lunch off the grill, dine-in, takeout and delivery. Call (905) 690-1900.">
+  <meta name="theme-color" content="#C62F2A">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..800&family=Yellowtail&display=swap" rel="stylesheet">
+
+  <style>
+    /*
+      VOICE: a relaxed, sunny Saturday-morning diner. Warm, unhurried, friendly.
+      IDEA: AJ's own storefront: the red script sign with its little sun, the red banner under it,
+            charcoal panels and warm wall lights inside.
+      PICTURE: a sunny-side-up egg rising like the sun over soft morning hills.
+      COLOUR: dawn peach and cream, AJ's sign red, sun orange, interior charcoal.
+      TYPE: Outfit for everything, Yellowtail script only for the "AJ's" wordmark and greetings.
+    */
+    :root {
+      --cream: #FFF6EA;
+      --peach: #FFE4C6;
+      --sun: #F59A3C;
+      --sun-soft: #FFD58A;
+      --red: #C62F2A;
+      --red-deep: #A4241F;
+      --char: #2F2C2B;
+      --char-2: #3B3735;
+      --ink: #2B2321;
+      --ink-soft: #6B5E58;
+      --line: #F0DCC4;
+      --font: "Outfit", system-ui, sans-serif;
+      --script: "Yellowtail", "Brush Script MT", cursive;
+      --radius: 18px;
+      --shadow: 0 1px 2px rgba(60, 35, 20, .06), 0 18px 36px -22px rgba(60, 35, 20, .45);
+      --section: clamp(60px, 8vw, 104px);
+    }
+    *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+    body { margin: 0; background: var(--cream); color: var(--ink); font: 400 1.0625rem/1.6 var(--font); overflow-x: clip; }
+    h1, h2, h3 { margin: 0; line-height: 1.08; letter-spacing: -.015em; text-wrap: balance; }
+    p { margin: 0; }
+    a { color: inherit; }
+    .wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+    :focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 6px; }
+    .section-head { text-align: center; max-width: 640px; margin: 0 auto clamp(28px, 4vw, 44px); }
+    .section-head h2 { font-size: clamp(2rem, 4.2vw, 3rem); font-weight: 700; }
+    .section-head p { margin-top: 10px; color: var(--ink-soft); }
+    .hi { font-family: var(--script); color: var(--red); font-size: 1.9rem; line-height: 1; }
+
+    /* buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .7em 1.4em;
+      border-radius: 999px; border: 2px solid var(--ink); background: transparent; color: var(--ink);
+      font: 600 1rem/1 var(--font); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color .15s, color .15s;
+    }
+    .btn:hover { background: var(--ink); color: var(--cream); }
+    .btn--red { background: var(--red); border-color: var(--red); color: #fff; }
+    .btn--red:hover { background: var(--red-deep); border-color: var(--red-deep); color: #fff; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* top bar + header + sign banner */
+    .topbar { background: var(--char); color: #EFE3D6; font-size: .9rem; }
+    .topbar .wrap { display: flex; justify-content: space-between; gap: 6px 20px; flex-wrap: wrap; padding: 8px 0; }
+    .topbar a { color: #fff; font-weight: 600; text-decoration: none; }
+    .header { background: var(--cream); }
+    .header .wrap { display: flex; align-items: center; gap: 28px; min-height: 80px; }
+    .logo { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--red); }
+    .logo svg { width: 42px; height: 42px; flex: none; }
+    .logo .aj { font: 400 2.2rem/1 var(--script); }
+    .logo .grill { font: 800 1.35rem/1 var(--font); letter-spacing: .06em; padding-top: 6px; }
+    .nav { display: flex; gap: 28px; margin-left: auto; font-weight: 500; }
+    .nav a { text-decoration: none; }
+    .nav a:hover { color: var(--red); }
+    .header .btn { min-height: 44px; }
+    .ribbon { background: var(--red); color: #fff; }
+    .ribbon ul { list-style: none; margin: 0; padding: 9px 0; display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 22px; font-weight: 600; font-size: .95rem; letter-spacing: .02em; }
+    .ribbon li { display: flex; align-items: center; gap: 22px; }
+    .ribbon li + li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--sun-soft); box-shadow: 0 0 0 3px rgba(255, 213, 138, .35); }
+
+    /* hero: sunrise */
+    .hero {
+      position: relative; overflow: hidden;
+      background:
+        radial-gradient(55% 70% at 76% 82%, rgba(255, 196, 120, .8), transparent 70%),
+        linear-gradient(180deg, #FFD4A8 0%, #FFE6CA 50%, var(--cream) 100%);
+    }
+    .hero-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: end; padding-top: clamp(40px, 6vw, 72px); }
+    .hero-copy { padding-bottom: clamp(110px, 13vw, 180px); position: relative; z-index: 3; }
+    .hills { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: clamp(80px, 11vw, 160px); display: block; z-index: 2; pointer-events: none; }
+    .hero h1 { font-size: clamp(2.6rem, 5.6vw, 4.5rem); font-weight: 800; margin-top: 8px; }
+    .hero-text { margin: 18px 0 28px; font-size: 1.15rem; max-width: 42ch; color: #4A3B35; }
+    .status { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; padding: 9px 16px 9px 12px; border-radius: 999px; background: rgba(255, 255, 255, .75); font-size: .95rem; }
+    .status .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--ink-soft); flex: none; }
+    .status.is-open .dot { background: #2F8A4E; box-shadow: 0 0 0 4px rgba(47, 138, 78, .18); }
+    .status.is-closed .dot { background: var(--red); }
+    .status b { font-weight: 600; }
+    .sunrise { display: block; width: 100%; height: auto; }
+    .sunrise .egg { animation: rise 1.6s cubic-bezier(.2, .7, .2, 1) both .2s; }
+    @keyframes rise { from { transform: translateY(70px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+    /* favourites */
+    .favourites { padding: var(--section) 0; }
+    .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+    .card { display: flex; flex-direction: column; background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+    .shot { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: radial-gradient(circle, var(--sun) 0 12%, #fff 13% 30%, var(--peach) 31%); }
+    .shot img, .shot iframe, .shot svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; display: block; }
+    .is-missing img { display: none; }
+    .card-body { padding: 16px 18px 20px; display: grid; gap: 4px; }
+    .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .card h3 { font-size: 1.15rem; font-weight: 600; letter-spacing: 0; }
+    .card .price { color: var(--red); font-weight: 700; white-space: nowrap; }
+    .card p { color: var(--ink-soft); font-size: .95rem; line-height: 1.45; }
+
+    /* menu */
+    .menu { padding: var(--section) 0; background: var(--peach); }
+    .tabs { display: flex; justify-content: center; gap: 6px; padding: 6px; margin: 0 auto 26px; width: fit-content; max-width: 100%; background: #fff; border-radius: 999px; box-shadow: var(--shadow); overflow-x: auto; }
+    .tab { border: 0; background: transparent; padding: 10px 20px; min-height: 44px; border-radius: 999px; font: 600 1rem/1 var(--font); color: var(--ink-soft); cursor: pointer; white-space: nowrap; }
+    .tab[aria-selected="true"] { background: var(--red); color: #fff; }
+    .panel { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: clamp(26px, 4vw, 52px); }
+    .panel[hidden] { display: none; }
+    .menu-cols { columns: 2 320px; column-gap: 64px; }
+    .menu-sec { break-inside: avoid; padding-bottom: 30px; }
+    .menu-sec h3 { font-size: 1.4rem; font-weight: 700; color: var(--red); }
+    .sec-note { color: var(--ink-soft); font-size: .95rem; margin-top: 4px; }
+    .tag { display: inline-block; margin-top: 8px; padding: 3px 12px; border-radius: 999px; background: #FFF0DA; color: #8A4A12; font-size: .85rem; font-weight: 600; }
+    .menu-sec ul { list-style: none; margin: 12px 0 0; padding: 0; }
+    .menu-sec li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+    .menu-sec li:last-child { border-bottom: 0; }
+    .row { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+    .row .name { font-weight: 600; }
+    .row .price { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .desc { color: var(--ink-soft); font-size: .93rem; line-height: 1.4; margin-top: 2px; max-width: 44ch; }
+    .menu-foot { margin-top: 22px; text-align: center; color: var(--ink-soft); }
+    .menu-foot a { color: var(--ink); font-weight: 600; }
+
+    /* about: inside the diner */
+    .about {
+      padding: var(--section) 0; color: #F6EADC;
+      background:
+        radial-gradient(28% 50% at 8% 20%, rgba(255, 200, 110, .22), transparent 70%),
+        radial-gradient(28% 50% at 92% 30%, rgba(255, 200, 110, .18), transparent 70%),
+        var(--char);
+    }
+    .about-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+    .about .hi { color: var(--sun-soft); }
+    .about h2 { font-size: clamp(2rem, 4.2vw, 3rem); font-weight: 700; margin-top: 6px; color: #fff; }
+    .about-text { margin-top: 16px; font-size: 1.12rem; color: #E7D8C8; max-width: 48ch; }
+    .facts { list-style: none; margin: 0; padding: 0; background: var(--char-2); border-radius: var(--radius); padding: 10px 26px; }
+    .facts li { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+    .facts li:last-child { border-bottom: 0; }
+    .facts li::before { content: ""; width: 12px; height: 12px; flex: none; border-radius: 50%; background: var(--sun); box-shadow: 0 0 0 4px rgba(245, 154, 60, .25); }
+
+    /* reviews */
+    .reviews { padding: var(--section) 0; }
+    .rating { display: inline-flex; align-items: center; gap: 10px; margin-top: 12px; font-weight: 600; }
+    .stars { font-size: 1.25rem; letter-spacing: .06em; background: linear-gradient(90deg, var(--sun) 90%, #E9D7C2 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .note { margin: 0; display: flex; flex-direction: column; background: #fff; border-radius: var(--radius); padding: 26px 24px 22px; box-shadow: var(--shadow); }
+    .note::before { content: "\201C"; font: 700 3.2rem/1 var(--font); color: var(--sun); height: 30px; }
+    .note blockquote { margin: 0; }
+    .note figcaption { margin-top: auto; padding-top: 16px; font-weight: 600; color: var(--red); }
+    .reviews-link { display: block; width: fit-content; margin: 30px auto 0; font-weight: 600; }
+
+    /* visit */
+    .visit { padding: var(--section) 0; background: linear-gradient(180deg, var(--cream), var(--peach)); }
+    .visit-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 48px); align-items: stretch; }
+    .info { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: clamp(24px, 3vw, 36px); }
+    .info h3 { font-size: 1.35rem; font-weight: 700; }
+    .hours { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    .hours th, .hours td { padding: 9px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; }
+    .hours td { text-align: right; white-space: nowrap; }
+    .hours tr.today th, .hours tr.today td { font-weight: 700; color: var(--red); }
+    .hours tr.today th::after { content: " (today)"; font-weight: 400; color: var(--ink-soft); }
+    .where { margin-top: 24px; display: grid; gap: 4px; }
+    .where address { font-style: normal; font-weight: 600; font-size: 1.1rem; }
+    .info .actions { margin-top: 20px; }
+    .map { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); min-height: 360px; position: relative; background: #fff; }
+    .map .shot { position: absolute; inset: 0; aspect-ratio: auto; }
+
+    /* footer */
+    .footer { background: var(--char); color: #D9CBBE; padding: 44px 0 36px; font-size: .95rem; }
+    .footer .wrap { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px; }
+    .footer .logo { color: #fff; }
+    .footer h4 { margin: 0 0 8px; color: #fff; font-size: 1rem; }
+    .footer p { margin-top: 4px; }
+    .footer a { color: #fff; }
+    .footer .small { grid-column: 1 / -1; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .1); font-size: .85rem; color: #B9AA9C; }
+
+    .callbar { display: none; }
+
+    @media (max-width: 960px) {
+      .nav { display: none; }
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      .hero-inner, .about-grid, .visit-grid { grid-template-columns: minmax(0, 1fr); }
+      .hero-copy { padding-bottom: 8px; }
+      .sunrise { max-width: 520px; margin-inline: auto; }
+      .footer .wrap { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      body { padding-bottom: 78px; }
+      .header .btn { display: none; }
+      .logo .aj { font-size: 1.9rem; }
+      .ribbon ul { gap: 2px 14px; font-size: .85rem; }
+      .ribbon li { gap: 14px; }
+      .notes { grid-template-columns: minmax(0, 1fr); }
+      .tabs { justify-content: flex-start; }
+      .callbar {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+        padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--cream); box-shadow: 0 -10px 24px -14px rgba(60, 35, 20, .5);
+      }
+      .callbar .btn { padding-inline: .5em; font-size: .95rem; }
+    }
+    @media (max-width: 460px) { .cards { grid-template-columns: minmax(0, 1fr); } .ribbon li:last-child { display: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .sunrise .egg { animation: none; }
+      .btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="wrap">
+      <span>94 Dundas St E, Waterdown</span>
+      <a href="tel:+19056901900">(905) 690-1900</a>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="wrap">
+      <a class="logo" href="#top" aria-label="AJ's Grill, home">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <defs><radialGradient id="lg" cx=".4" cy=".4" r=".7"><stop offset="0" stop-color="#FFC24D"/><stop offset="1" stop-color="#E0552B"/></radialGradient></defs>
+          <g stroke="#E8742F" stroke-width="3" stroke-linecap="round">
+            <path d="M24 3v6M24 39v6M3 24h6M39 24h6M9 9l4 4M35 35l4 4M39 9l-4 4M13 35l-4 4"/>
+          </g>
+          <circle cx="24" cy="24" r="11" fill="url(#lg)"/>
+        </svg>
+        <span class="aj">AJ's</span><span class="grill">GRILL</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#favourites">Favourites</a>
+        <a href="#menu">Menu</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#visit">Hours &amp; location</a>
+      </nav>
+      <a class="btn btn--red order-link" href="#" target="_blank" rel="noopener">Order online</a>
+    </div>
+  </header>
+
+  <div class="ribbon">
+    <ul class="wrap">
+      <li>All day breakfast</li>
+      <li>Lunch</li>
+      <li>Take-out available</li>
+      <li>Delivery</li>
+    </ul>
+  </div>
+
+  <main id="top">
+    <!-- ===== Hero: a sunny-side-up sunrise ===== -->
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="hi">Good morning!</p>
+          <h1>The sunny side of Waterdown.</h1>
+          <p class="hero-text">AJ's Grill is a family-run diner on Dundas Street East. Breakfast is served all day, lunch comes off the grill, and we'll cook your eggs just the way you like them.</p>
+          <div class="actions">
+            <a class="btn btn--red" href="#menu">View the menu</a>
+            <a class="btn order-link" href="#" target="_blank" rel="noopener">Order online</a>
+          </div>
+          <p class="status" id="status-box"><span class="dot" aria-hidden="true"></span><span id="status">Open daily from 8 a.m.</span></p>
+        </div>
+
+        <svg class="sunrise" viewBox="0 0 560 440" role="img" aria-label="A sunny-side-up egg rising like the sun over soft hills">
+          <defs>
+            <radialGradient id="glow"><stop offset="0" stop-color="#FFE3A6"/><stop offset=".6" stop-color="#FFD08A" stop-opacity=".55"/><stop offset="1" stop-color="#FFD08A" stop-opacity="0"/></radialGradient>
+            <radialGradient id="yolk" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#FFD25A"/><stop offset=".7" stop-color="#F7A43B"/><stop offset="1" stop-color="#EB8A2E"/></radialGradient>
+            <linearGradient id="white" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFF2E0"/></linearGradient>
+          </defs>
+          <g class="egg">
+            <circle cx="280" cy="300" r="250" fill="url(#glow)"/>
+            <g stroke="#F7B25A" stroke-width="10" stroke-linecap="round" opacity=".75">
+              <line x1="280" y1="70" x2="280" y2="30"/>
+              <line x1="280" y1="70" x2="280" y2="30" transform="rotate(30 280 300)"/>
+              <line x1="280" y1="70" x2="280" y2="30" transform="rotate(60 280 300)"/>
+              <line x1="280" y1="70" x2="280" y2="30" transform="rotate(90 280 300)"/>
+              <line x1="280" y1="70" x2="280" y2="30" transform="rotate(-30 280 300)"/>
+              <line x1="280" y1="70" x2="280" y2="30" transform="rotate(-60 280 300)"/>
+              <line x1="280" y1="70" x2="280" y2="30" transform="rotate(-90 280 300)"/>
+            </g>
+            <path d="M120 300 C110 220 170 150 250 140 C320 128 400 150 430 210 C460 262 452 330 420 372 C380 420 300 430 230 418 C160 405 128 360 120 300Z" fill="url(#white)" stroke="#F3DDBF" stroke-width="3"/>
+            <circle cx="282" cy="276" r="74" fill="url(#yolk)"/>
+            <ellipse cx="254" cy="246" rx="22" ry="13" fill="#fff" opacity=".55" transform="rotate(-25 254 246)"/>
+          </g>
+        </svg>
+      </div>
+      <svg class="hills" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 70 C220 20 420 40 640 78 C880 118 1120 60 1440 30 V170 H0Z" fill="#FBCB98"/>
+        <path d="M0 128 C260 86 520 112 760 132 C1000 152 1240 126 1440 104 V170 H0Z" fill="#FFF6EA"/>
+      </svg>
+    </section>
+
+    <!-- ===== Favourites ===== -->
+    <section class="favourites" id="favourites">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Morning favourites</h2>
+          <p>The plates people keep coming back for.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="shot"><img src="https://images.unsplash.com/photo-1456014556642-cf5d358f9df6?auto=format&fit=crop&w=700&q=70" alt="Eggs Benedict with hollandaise" loading="lazy"></div>
+            <div class="card-body"><div class="card-top"><h3>Peameal Benedict</h3><span class="price">$15.99</span></div><p>Two poached eggs and peameal bacon on an English muffin with hollandaise.</p></div>
+          </article>
+          <article class="card">
+            <div class="shot"><img src="https://images.unsplash.com/photo-1600615081337-a5ebfe4645d0?auto=format&fit=crop&w=700&q=70" alt="A stack of pancakes topped with fruit" loading="lazy"></div>
+            <div class="card-body"><div class="card-top"><h3>Buttermilk Pancakes</h3><span class="price">$10.99</span></div><p>Three pancakes grilled to a golden brown. Ask about blueberry.</p></div>
+          </article>
+          <article class="card">
+            <div class="shot"><img src="https://images.unsplash.com/photo-1559332167-dd24746aa6f5?auto=format&fit=crop&w=700&q=70" alt="Eggs and toast on a white plate" loading="lazy"></div>
+            <div class="card-body"><div class="card-top"><h3>Bacon &amp; 3 Eggs</h3><span class="price">$11.99</span></div><p>Eggs any way you like with rye, white or whole wheat toast.</p></div>
+          </article>
+          <article class="card">
+            <div class="shot"><img src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=700&q=70" alt="A burger with fries" loading="lazy"></div>
+            <div class="card-body"><div class="card-top"><h3>AJ's Burger</h3><span class="price">$12.99</span></div><p>Two strips of bacon, an egg and cheddar.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Menu (items and prices live in the MENU list in the script at the bottom) ===== -->
+    <section class="menu" id="menu">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Our menu</h2>
+          <p>Prices can change, so your server has the final word. Ask about today's specials.</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Menu" id="tabs"></div>
+        <div id="panels"></div>
+        <p class="menu-foot">Hungry now? <a class="order-link" href="#" target="_blank" rel="noopener">Order online</a> or call <a href="tel:+19056901900">(905) 690-1900</a>.</p>
+      </div>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section class="about">
+      <div class="wrap about-grid">
+        <div>
+          <p class="hi">Pull up a booth</p>
+          <h2>Take it slow. Breakfast is on all day.</h2>
+          <p class="about-text">Comfy booths, big sunny windows and warm lights make AJ's an easy place to settle in with a coffee. It's family-run, the service is quick, and the portions are generous.</p>
+        </div>
+        <ul class="facts">
+          <li>Dine in, take out or get it delivered</li>
+          <li>About $10–20 a person</li>
+          <li>4.5 stars from 191 Google reviews</li>
+          <li>Feeding a crowd? Call ahead for large orders</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Reviews (real quotes from AJ's Google Maps listing) ===== -->
+    <section class="reviews" id="reviews">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>What our guests say</h2>
+          <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span>4.5 out of 5 from 191 Google reviews</p>
+        </div>
+        <div class="notes">
+          <figure class="note"><blockquote>Nice little spot for breakfast. Fast and friendly service. Also want to note, this is a great value! Prices are lower than most, without sacrificing portions or quality.</blockquote><figcaption>Mark D.</figcaption></figure>
+          <figure class="note"><blockquote>Super friendly service, super fast and hot eggs benny at very reasonable price</blockquote><figcaption>Gary S.</figcaption></figure>
+          <figure class="note"><blockquote>The blueberry pancakes have fresh blueberries right in the pancakes. They are delicious. We’ve been coming here for breakfast for years.</blockquote><figcaption>Hailey M.</figcaption></figure>
+          <figure class="note"><blockquote>We went for lunch here where I got the chicken BLT wrap with fries and my mom got breakfast. Both of our meals were delicious. We got our orders very quickly and the portions were huge.</blockquote><figcaption>Shannon C.</figcaption></figure>
+          <figure class="note"><blockquote>Our group of 7 people waited no more than 10 minutes for all of our food, and it was all hot and fresh!</blockquote><figcaption>Dorothy K.</figcaption></figure>
+          <figure class="note"><blockquote>Stopped in for breakfast. Just off #6 highway less than a kilometre. It was clean, staff friendly and the breakfast was delicious.</blockquote><figcaption>Karen F.</figcaption></figure>
+        </div>
+        <a class="reviews-link" href="https://www.google.com/maps/search/?api=1&amp;query=AJ%27s+Grill+94+Dundas+St+E+Waterdown+ON" target="_blank" rel="noopener">Read all the reviews on Google Maps</a>
+      </div>
+    </section>
+
+    <!-- ===== Visit ===== -->
+    <section class="visit" id="visit">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Come say good morning</h2>
+          <p>We're in the plaza at 94 Dundas St E, less than a kilometre off Highway 6.</p>
+        </div>
+        <div class="visit-grid">
+          <div class="info">
+            <h3>Hours</h3>
+            <table class="hours"><tbody id="hours-body"></tbody></table>
+            <div class="where">
+              <address>94 Dundas St E, Waterdown, ON L9H 0C2</address>
+              <a href="tel:+19056901900">(905) 690-1900</a>
+            </div>
+            <div class="actions">
+              <a class="btn btn--red directions-link" href="#" target="_blank" rel="noopener">Get directions</a>
+              <a class="btn" href="tel:+19056901900">Call us</a>
+            </div>
+          </div>
+          <div class="map">
+            <div class="shot">
+              <iframe title="Map of AJ's Grill at 94 Dundas St E, Waterdown" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                src="https://maps.google.com/maps?q=AJ's%20Grill%2C%2094%20Dundas%20St%20E%2C%20Waterdown%2C%20ON%20L9H%200C2&amp;z=15&amp;output=embed"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div>
+        <a class="logo" href="#top" aria-label="AJ's Grill, back to top"><span class="aj">AJ's</span><span class="grill">GRILL</span></a>
+        <p>Family-run diner in Waterdown, Ontario.</p>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <p>94 Dundas St E<br>Waterdown, ON L9H 0C2</p>
+        <p><a href="tel:+19056901900">(905) 690-1900</a></p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <p><a href="#menu">Menu</a></p>
+        <p><a href="#reviews">Reviews</a></p>
+        <p><a class="order-link" href="#" target="_blank" rel="noopener">Order online</a></p>
+      </div>
+      <p class="small">Food photos from Unsplash. Review quotes from Google Maps.</p>
+    </div>
+  </footer>
+
+  <nav class="callbar" aria-label="Quick actions">
+    <a class="btn" href="tel:+19056901900">Call</a>
+    <a class="btn directions-link" href="#" target="_blank" rel="noopener">Directions</a>
+    <a class="btn btn--red order-link" href="#" target="_blank" rel="noopener">Order</a>
+  </nav>
+
+  <script>
+  {
+    /* =====================================================
+       EDIT HERE: hours and links
+       Hours are 24-hour time, Waterdown (Toronto) time.
+       Put null for a day you're closed, e.g.  monday: null,
+       ===================================================== */
+    const CONFIG = {
+      hours: {
+        monday:    ["08:00", "15:00"],
+        tuesday:   ["08:00", "15:00"],
+        wednesday: ["08:00", "15:00"],
+        thursday:  ["08:00", "15:00"],
+        friday:    ["08:00", "15:00"],
+        saturday:  ["08:00", "15:00"],
+        sunday:    ["08:00", "15:00"]
+      },
+      orderUrl: "https://www.google.com/searchviewer/42?cvd=CLw_EicKJeICIjIgEhkiF9LX29IPEQoNL2cvMTFoZnZzeTRqMRgAOgMI8A0%3D&hl=en-CA&gl=ca&fo_m=MfohQo559jFvMUOzJVpjPL1YMfZ3bInYwBDuMfaXTPp5KXh-&utm_source=tactile&gei=fuMNa5DXKdLXptQP5OjooQk&ei=fuMNa5DXKdLXptQP5OjooQk&fo_s=OA&opi=79508299&ebb=1&cs=0&foub=mcpp",
+      directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=AJ%27s+Grill%2C+94+Dundas+St+E%2C+Waterdown%2C+ON+L9H+0C2"
+    };
+
+    /* =====================================================
+       EDIT HERE: the menu. Each item is [name, price, description].
+       "tab" decides which menu tab a section shows up under.
+       ===================================================== */
+    const TABS = [["breakfast", "Breakfast"], ["lunch", "Lunch"], ["kids", "Kids & drinks"]];
+    const MENU = [
+      { tab: "breakfast", title: "Simply eggs", sub: "Served with rye, white or whole wheat toast. Eggs any way you like.", items: [
+        ["3 Eggs", "8.99", "Over easy, medium, hard, scrambled or sunny-side up"],
+        ["Bacon with 3 Eggs", "11.99", ""],
+        ["Ham with 3 Eggs", "11.99", ""],
+        ["Sausage with 3 Eggs", "11.99", ""],
+        ["Peameal Bacon with 3 Eggs", "13.99", ""],
+        ["Beef Patty & Eggs", "13.99", "Seven oz. burger with three eggs"] ] },
+      { tab: "breakfast", title: "Eggs Benedict", tag: "Most talked-about", items: [
+        ["Peameal Bacon Benedict", "15.99", "Two poached eggs and peameal bacon on an English muffin with hollandaise"],
+        ["Eggs Florentine", "15.99", "Spinach and swiss cheese"],
+        ["AJ's Benedict", "17.99", "Peameal bacon, swiss cheese and spinach"] ] },
+      { tab: "breakfast", title: "Omelettes", items: [
+        ["Create Your Own", "9.99", "Add cheddar, mozzarella, swiss, feta, bacon, ham, sausage, mushrooms, tomatoes, onions, spinach, red or green peppers (extra charge)"],
+        ["Triple Cheese", "12.99", "Mozzarella, swiss and cheddar"],
+        ["Western", "13.99", "Ham, onion and green pepper"],
+        ["Veggie", "13.99", "Mushroom, onion, red and green pepper"],
+        ["Farmers", "13.99", "Bacon, onion, mushroom, pepper and cheese"],
+        ["Greek", "14.99", "Feta, onion, tomato and green pepper"],
+        ["Mediterranean", "14.99", "Spinach, tomato and feta"],
+        ["Meat Lovers", "15.99", "Bacon, ham, sausage and cheese"] ] },
+      { tab: "breakfast", title: "Pancakes & French toast", tag: "Ask about blueberry pancakes", items: [
+        ["3 Buttermilk Pancakes", "10.99", "Grilled to a golden brown"],
+        ["French Toast", "10.99", "Three slices, white or whole wheat"] ] },
+      { tab: "breakfast", title: "Signature favourites", items: [
+        ["Classic Combo", "15.99", "Two bacon, sausage, two pancakes and three eggs"],
+        ["Hungry Man Combo", "17.99", "Three bacon, ham, sausage, two pancakes and three eggs"] ] },
+      { tab: "breakfast", title: "Breakfast sides", items: [
+        ["Toast", "2.99", "Rye, white or whole wheat"],
+        ["Tomato Slices", "3.99", ""],
+        ["Homefries", "4.99", ""],
+        ["Side Bacon", "6.99", ""],
+        ["Side Sausage", "6.99", ""],
+        ["Side Ham", "6.99", ""],
+        ["Side Peameal", "7.99", ""] ] },
+      { tab: "lunch", title: "Soups & salads", items: [
+        ["Homestyle Soup of the Day", "6.49", "Made fresh daily. Ask what's on today"],
+        ["House Salad", "8.99", "Lettuce, tomatoes, cucumbers and onions with red wine vinaigrette"],
+        ["Greek Salad", "10.99", "Lettuce, tomatoes, onions, cucumbers, green peppers, black olives and feta"],
+        ["Caesar Salad", "10.99", "Romaine, croutons, bacon bits and parmesan"],
+        ["Julienne Salad", "15.99", "Garden salad topped with ham, chicken and shredded cheddar"] ] },
+      { tab: "lunch", title: "Wraps", items: [
+        ["Chicken Souvlaki", "10.99", "Chicken, lettuce, tomato, onion, cucumber, feta and tzatziki"],
+        ["Chicken Caesar", "10.99", "Grilled chicken, bacon, romaine and parmesan in Caesar dressing"],
+        ["AJ's Ultimate", "11.99", "Grilled chicken, peameal bacon, swiss, lettuce, tomato and mayo"] ] },
+      { tab: "lunch", title: "Classic sandwiches", sub: "On rye, white or whole wheat.", items: [
+        ["Grilled Cheese", "7.99", "With bacon or ham"],
+        ["Fried Egg Sandwich", "7.99", "With bacon or ham"],
+        ["Western", "8.99", "Ham, onion and green pepper"],
+        ["Bacon, Lettuce & Tomato", "8.99", ""],
+        ["Peameal Bacon, Tomato & Lettuce", "9.99", ""] ] },
+      { tab: "lunch", title: "Specialty sandwiches", items: [
+        ["Corned Beef", "10.99", "Thinly sliced and stacked high on rye, with mustard"],
+        ["Reuben", "11.99", "Corned beef, sauerkraut, swiss and honey mustard"],
+        ["AJ's Club", "13.99", "Grilled chicken breast, peameal bacon, lettuce and tomato"],
+        ["Triple Decker Club", "13.99", "Grilled chicken breast, bacon, lettuce and tomato on toast"],
+        ["Spicy Southwest Chicken", "13.99", "Bacon, grilled chicken, tomato, lettuce, onion, mozzarella and chipotle sauce on ciabatta"] ] },
+      { tab: "lunch", title: "Burgers & more", items: [
+        ["Butcher's Choice Burger", "10.99", "Lettuce, tomato and onion"],
+        ["Mushroom & Swiss Burger", "11.99", "Sautéed mushrooms and swiss"],
+        ["Cheesy Burger", "11.99", "Cheddar and mozzarella"],
+        ["AJ's Burger", "12.99", "Two strips of bacon, an egg and cheddar"],
+        ["Canadian Burger", "13.99", "Peameal bacon and cheddar"],
+        ["Chicken Strips & French Fries", "13.99", "Four breaded chicken strips"] ] },
+      { tab: "lunch", title: "Side orders", items: [
+        ["Gravy", "1.99", ""],
+        ["French Fries", "4.99", ""],
+        ["Onion Rings", "5.99", ""] ] },
+      { tab: "kids", title: "Junior menu", tag: "Little ones welcome", items: [
+        ["Kid's Pancakes (2)", "7.99", ""],
+        ["Kid's All Day Breakfast", "8.99", "Bacon, ham or sausage with two eggs, homefries and a slice of toast"],
+        ["Kid's Chocolate Chip Pancakes (2)", "9.49", ""],
+        ["Chicken Strips", "10.99", "Two strips with homefries or fries"] ] },
+      { tab: "kids", title: "Drinks", items: [
+        ["Coffee", "2.75", ""],
+        ["Coca-Cola, Diet Coke, Sprite, Ginger Ale, Root Beer or Iced Tea", "2.25", ""],
+        ["Tropicana Orange Juice", "3.29", ""],
+        ["Perrier", "3.29", ""] ] }
+    ];
+    /* ===================================================== */
+
+    const $ = s => document.querySelector(s);
+    const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    document.querySelectorAll(".order-link").forEach(a => a.href = CONFIG.orderUrl);
+    document.querySelectorAll(".directions-link").forEach(a => a.href = CONFIG.directionsUrl);
+
+    // Menu tabs and panels
+    const section = sec => `
+      <section class="menu-sec">
+        <h3>${esc(sec.title)}</h3>
+        ${sec.sub ? `<p class="sec-note">${esc(sec.sub)}</p>` : ""}
+        ${sec.tag ? `<span class="tag">${esc(sec.tag)}</span>` : ""}
+        <ul>${sec.items.map(([name, price, desc]) => `
+          <li><div class="row"><span class="name">${esc(name)}</span><span class="price">$${esc(price)}</span></div>
+          ${desc ? `<p class="desc">${esc(desc)}</p>` : ""}</li>`).join("")}</ul>
+      </section>`;
+    $("#tabs").innerHTML = TABS.map(([id, label], i) =>
+      `<button class="tab" role="tab" id="tab-${id}" aria-controls="panel-${id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${esc(label)}</button>`).join("");
+    $("#panels").innerHTML = TABS.map(([id], i) =>
+      `<div class="panel" role="tabpanel" id="panel-${id}" aria-labelledby="tab-${id}" ${i ? "hidden" : ""}><div class="menu-cols">${MENU.filter(s => s.tab === id).map(section).join("")}</div></div>`).join("");
+    const tabs = [...document.querySelectorAll(".tab")];
+    function selectTab(tab) {
+      tabs.forEach(t => {
+        const on = t === tab;
+        t.setAttribute("aria-selected", on);
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      });
+    }
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => selectTab(t));
+      t.addEventListener("keydown", e => {
+        const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!step) return;
+        const next = tabs[(i + step + tabs.length) % tabs.length];
+        selectTab(next); next.focus();
+      });
+    });
+
+    // Times
+    const DAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+    const cap = d => d[0].toUpperCase() + d.slice(1);
+    const mins = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+    function pretty(t) {
+      let [h, m] = t.split(":").map(Number);
+      const ap = h >= 12 && h < 24 ? "p.m." : "a.m.";
+      h = h % 12 || 12;
+      return (m ? `${h}:${String(m).padStart(2, "0")}` : h) + " " + ap;
+    }
+    const parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/Toronto", weekday: "long", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
+    const get = type => parts.find(p => p.type === type).value;
+    const today = get("weekday").toLowerCase();
+    const nowMin = (Number(get("hour")) % 24) * 60 + Number(get("minute"));
+
+    // Hours table
+    ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"].forEach(d => {
+      const h = CONFIG.hours[d];
+      const tr = document.createElement("tr");
+      if (d === today) tr.className = "today";
+      tr.innerHTML = `<th scope="row">${cap(d)}</th><td>${h ? pretty(h[0]) + " – " + pretty(h[1]) : "Closed"}</td>`;
+      $("#hours-body").appendChild(tr);
+    });
+
+    // Open or closed right now
+    (() => {
+      const box = $("#status-box"), text = $("#status");
+      const h = CONFIG.hours[today];
+      if (h && nowMin >= mins(h[0]) && nowMin < mins(h[1])) {
+        box.classList.add("is-open");
+        text.innerHTML = `<b>Open now</b> until ${pretty(h[1])}`;
+        return;
+      }
+      box.classList.add("is-closed");
+      if (h && nowMin < mins(h[0])) { text.innerHTML = `<b>Closed now</b>, opens at ${pretty(h[0])} today`; return; }
+      for (let i = 1; i <= 7; i++) {
+        const d = DAYS[(DAYS.indexOf(today) + i) % 7];
+        if (CONFIG.hours[d]) { text.innerHTML = `<b>Closed now</b>, back at ${pretty(CONFIG.hours[d][0])} ${i === 1 ? "tomorrow" : cap(d)}`; return; }
+      }
+    })();
+
+    // If a photo can't load, show a drawn fried egg instead of a broken image
+    document.querySelectorAll(".shot img").forEach(img => {
+      const miss = () => img.closest(".shot").classList.add("is-missing");
+      if (img.loading !== "lazy" && img.complete && img.naturalWidth === 0) miss();
+      img.addEventListener("error", miss);
+    });
+
+    // Business info for Google search
+    const ld = document.createElement("script");
+    ld.type = "application/ld+json";
+    ld.textContent = JSON.stringify({
+      "@context": "https://schema.org", "@type": "Restaurant", name: "AJ's Grill",
+      telephone: "+1-905-690-1900", priceRange: "$10–20", servesCuisine: ["Breakfast", "Diner"],
+      address: { "@type": "PostalAddress", streetAddress: "94 Dundas St E", addressLocality: "Waterdown", addressRegion: "ON", postalCode: "L9H 0C2", addressCountry: "CA" },
+      openingHoursSpecification: DAYS.filter(d => CONFIG.hours[d]).map(d => ({ "@type": "OpeningHoursSpecification", dayOfWeek: cap(d), opens: CONFIG.hours[d][0], closes: CONFIG.hours[d][1] }))
+    });
+    document.head.appendChild(ld);
+  }
+  </script>
+</body>
+</html>
